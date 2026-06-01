@@ -1,0 +1,37 @@
+CREATE DATABASE IF NOT EXISTS ekz CHARACTER SET utf8mb4;
+USE ekz;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  login VARCHAR(50) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  fio VARCHAR(100) NOT NULL,
+  phone VARCHAR(20) NOT NULL,
+  email VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS services (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  price DECIMAL(10,2) NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS requests (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_login VARCHAR(50) NOT NULL,
+  address VARCHAR(255) NOT NULL,
+  phone VARCHAR(20) NOT NULL,
+  service VARCHAR(100) NOT NULL,
+  pay VARCHAR(20) NOT NULL,
+  wish_date VARCHAR(40) NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'новая',
+  reason VARCHAR(255) DEFAULT ''
+);
+
+INSERT INTO services (name, price) VALUES
+('Услуга 1', 1000.00),
+('Услуга 2', 2000.00),
+('Услуга 3', 3000.00);
+
+INSERT INTO users (login, password, fio, phone, email) VALUES
+('user1', '$2y$12$940JtppTn7C3f6JhwLI5.eRbpIZOOwZgiLolR2O51s9HLfn8q73o2', 'Иванов Иван', '+7(900)-111-22-33', 'user1@mail.ru');
